@@ -1,0 +1,25 @@
+Review type                        Permits  Median     P90  Mismatch
+EXPRESS PERMIT PROGRAM               60979       2      22         0
+STANDARD PLAN REVIEW                 11320      75     258         0
+SELF CERT                             8768      31     119         0
+SIGN PERMIT                           6800      36     161         0
+CONVEYANCE DEVICE PERMIT              3278       0       7         0
+DEMOLITION PERMIT                     1943       0      86         0
+EASY PERMIT                           1229       0       0         0
+DIRECT DEVELOPER SERVICES              839     105     309         0
+TRADITIONAL DEVELOPER SERVICES          30       0      13         0
+EASY PERMIT WEB                          2     140     167         0
+Decision time: days from application start to issue. 95190 records; 2 without both dates and 0 with issue before start were left out.
+What this data cannot show:
+- Only issued permits are published: applications still waiting, withdrawn or refused are missing, so the stock of open applications shown is a lower bound, and it is too low for recent days, whose open applications have mostly not been issued yet.
+- The clock runs from application start to issue and includes time the applicant spends on corrections; it does not split the city's time from the applicant's.
+- Speed is not quality: nothing here shows whether a review caught what it should have.
+Open on 2025-06-30 and issued later (lower bound): 2623
+  STANDARD PLAN REVIEW                         1161
+  SIGN PERMIT                                   450
+  SELF CERT                                     438
+  EXPRESS PERMIT PROGRAM                        419
+  DIRECT DEVELOPER SERVICES                     143
+  CONVEYANCE DEVICE PERMIT                        7
+  DEMOLITION PERMIT                               4
+  EASY PERMIT                                     1

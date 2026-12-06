@@ -1,0 +1,1 @@
+Retrieved 2026-12-06 (UTC) from https://data.cityofchicago.org/resource/ydr8-5enu.json: issued permits with issue_date >= 2024-01-01, five columns, no addresses or names.
