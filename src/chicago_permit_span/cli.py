@@ -52,7 +52,24 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--first", required=True, help="first issue day, YYYY-MM-DD")
     m.add_argument("--last", required=True, help="last issue day, YYYY-MM-DD")
     m.add_argument("--out", type=Path, required=True)
+    t = sub.add_parser("trend", help="print one review type from a monthly CSV")
+    t.add_argument("path", type=Path)
+    t.add_argument("--review-type", required=True)
+    t.add_argument("--last", type=int, default=12, help="number of months to print")
     args = parser.parse_args(argv)
+    if args.command == "trend":
+        import csv
+
+        with args.path.open(newline="") as handle:
+            found = [x for x in csv.DictReader(handle) if x["review_type"] == args.review_type]
+        print(f"{args.review_type}: decision time in days by issue month; open = lower bound")
+        print(f"{'Month':<9}{'Issued':>8}{'Median':>8}{'P90':>8}{'Open at month end':>19}")
+        for row in found[-args.last :]:
+            print(
+                f"{row['month']:<9}{int(row['issued']):>8}{float(row['median_days']):>8.0f}"
+                f"{float(row['p90_days']):>8.0f}{int(row['open_at_month_end']):>19}"
+            )
+        return 0
     if args.command == "fetch":
         print(f"Wrote {fetch(args.since, args.destination)}")
         return 0

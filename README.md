@@ -57,6 +57,59 @@ Commands:
 - `chicago-permit-span report FILE --open-on 2025-06-30` prints decision time by review type and the open stock on that day; records without both dates or with issue before start are counted and left out, and the published `processing_time` is checked against the dates.
 - `chicago-permit-span monthly FILE --first ... --last ... --out data/monthly.csv` writes decision time by issue month and review type, with the open stock at each month end.
 
+## Results: permits issued from January 2024 to early December 2026
+
+Data retrieved 6 December 2026 from the city's portal (five columns, no addresses or names); the monthly extract is [`data/monthly_2024-01_to_2026-11.csv`](data/monthly_2024-01_to_2026-11.csv). `chicago-permit-span report ... --open-on 2025-06-30` printed:
+
+```text
+Review type                        Permits  Median     P90  Mismatch
+EXPRESS PERMIT PROGRAM               60979       2      22         0
+STANDARD PLAN REVIEW                 11320      75     258         0
+SELF CERT                             8768      31     119         0
+SIGN PERMIT                           6800      36     161         0
+CONVEYANCE DEVICE PERMIT              3278       0       7         0
+DEMOLITION PERMIT                     1943       0      86         0
+EASY PERMIT                           1229       0       0         0
+DIRECT DEVELOPER SERVICES              839     105     309         0
+TRADITIONAL DEVELOPER SERVICES          30       0      13         0
+EASY PERMIT WEB                          2     140     167         0
+Decision time: days from application start to issue. 95190 records; 2 without both dates and 0 with issue before start were left out.
+What this data cannot show:
+- Only issued permits are published: applications still waiting, withdrawn or refused are missing, so the stock of open applications shown is a lower bound, and it is too low for recent days, whose open applications have mostly not been issued yet.
+- The clock runs from application start to issue and includes time the applicant spends on corrections; it does not split the city's time from the applicant's.
+- Speed is not quality: nothing here shows whether a review caught what it should have.
+Open on 2025-06-30 and issued later (lower bound): 2623
+  STANDARD PLAN REVIEW                         1161
+  SIGN PERMIT                                   450
+  SELF CERT                                     438
+  EXPRESS PERMIT PROGRAM                        419
+  DIRECT DEVELOPER SERVICES                     143
+  CONVEYANCE DEVICE PERMIT                        7
+  DEMOLITION PERMIT                               4
+  EASY PERMIT                                     1
+```
+
+`chicago-permit-span trend ... --review-type "STANDARD PLAN REVIEW"` printed:
+
+```text
+STANDARD PLAN REVIEW: decision time in days by issue month; open = lower bound
+Month      Issued  Median     P90  Open at month end
+2025-12       250      97     270               1100
+2026-01       247     108     268               1060
+2026-02       236      96     272               1088
+2026-03       271     113     297               1108
+2026-04       340      76     223               1066
+2026-05       332      68     238                972
+2026-06       295      89     275                930
+2026-07       356      85     263                849
+2026-08       337      92     245                692
+2026-09       321      72     234                532
+2026-10       321      99     287                293
+2026-11       268     107     330                 32
+```
+
+The open stock falls in the last months because applications started then have mostly not been issued yet: it is a lower bound, as the definition says, and not a sign that the backlog has cleared.
+
 ## Run the checks
 
 ```sh
