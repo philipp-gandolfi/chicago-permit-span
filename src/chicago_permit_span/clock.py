@@ -169,7 +169,25 @@ def write_monthly(rows: list[MonthRow], path: Path) -> None:
             )
 
 
-def fetch(since: str, destination: Path, page: int = 50000) -> Path:
+def _get_json(url: str, tries: int = 5) -> list[dict[str, Any]]:  # pragma: no cover - network
+    """GET with a few retries: the portal answers 503 when it is busy."""
+    import time
+    import urllib.error
+
+    request = urllib.request.Request(url, headers={"User-Agent": "chicago-permit-span"})
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response:
+                data: list[dict[str, Any]] = json.load(response)
+                return data
+        except urllib.error.HTTPError as error:
+            if error.code < 500 or attempt == tries:
+                raise
+            time.sleep(10 * attempt)
+    raise RuntimeError("unreachable")
+
+
+def fetch(since: str, destination: Path, page: int = 10000) -> Path:
     """Download issued permits since a date (issue date) from the city's portal, page by page.
 
     Only five columns are requested: no address, contractor or description leaves the portal.
@@ -185,8 +203,7 @@ def fetch(since: str, destination: Path, page: int = 50000) -> Path:
                 "$offset": str(len(records)),
             }
         )
-        with urllib.request.urlopen(f"{DATASET}?{query}", timeout=300) as response:
-            batch: list[dict[str, Any]] = json.load(response)
+        batch = _get_json(f"{DATASET}?{query}")
         records += batch
         if len(batch) < page:
             break
